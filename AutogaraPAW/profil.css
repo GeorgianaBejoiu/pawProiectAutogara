@@ -1,0 +1,95 @@
+/* 1. NAVBAR & GLOBALE  */
+:root {
+    --albastru-header: #98c1d9; 
+    --navy-text: #1f3a5f;      
+    --accent-blue: #3d5a80;    
+    --fundal: #f4f7fa;
+}
+
+body {
+    /* Gradientul semnătură care pornește din navbar */
+    background: linear-gradient(180deg, var(--albastru-header) 0%, var(--fundal) 450px, var(--fundal) 100%);
+    font-family: 'Inter', sans-serif;
+    padding-top: 100px; 
+    min-height: 100vh;
+    color: var(--navy-text);
+}
+
+.custom-navbar {
+    background-color: var(--albastru-header) !important;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+
+.nav-link {
+    color: var(--navy-text) !important;
+    font-weight: 600;
+}
+
+/* BUTONUL DE PROFIL TIP PASTILĂ */
+.nav-link.fw-bold.text-light {
+    background-color: var(--accent-blue) !important;
+    border-radius: 50px;
+    padding: 8px 20px !important;
+    color: white !important;
+    margin-left: 15px;
+}
+
+/* Stilul tip "pastilă" pentru butonul de profil în navbar */
+.custom-navbar .nav-link.fw-bold {
+    background-color: #3d5a80 !important; /* Albastru închis */
+    color: #ffffff !important;           /* Text alb */
+    border-radius: 50px;                /* Colțuri rotunjite complet */
+    padding: 8px 20px !important;       /* Spațiere internă */
+    margin-left: 15px;                  /* Distanță față de restul meniului */
+    display: inline-flex;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.custom-navbar .nav-link.fw-bold:hover {
+    background-color: #2b3f5a !important; /* Efect la trecerea mouse-ului */
+}
+/*  2. STILIZARE CARD SETĂRI PROFIL */
+.profile-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--navy-text);
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #e0e6ed;
+    background-color: #fcfdfe;
+    margin-bottom: 20px;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(61, 90, 128, 0.1);
+    border-color: var(--accent-blue);
+}
+
+.btn-save {
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    width: 100%;
+    transition: filter 0.3s;
+}
+
+.btn-save:hover {
+    filter: brightness(1.2);
+    color: white;
+}

@@ -1,0 +1,136 @@
+/*  1. VARIABILE ȘI REGLAJE GLOBALE*/
+:root {
+    --albastru-header: #98c1d9; 
+    --navy-text: #1f3a5f;      
+    --accent-blue: #3d5a80;    
+    --fundal: #f4f7fa;
+    --alb-pur: #ffffff;
+    --tranzitie: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background: linear-gradient(180deg, var(--albastru-header) 0%, var(--fundal) 450px, var(--fundal) 100%);
+    color: var(--navy-text);
+    padding-top: 100px;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+/*  2. NAVBAR & NAVIGATION */
+.custom-navbar {
+    background-color: var(--albastru-header) !important;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+
+.nav-link {
+    color: var(--navy-text) !important;
+    font-weight: 600;
+    transition: var(--tranzitie);
+}
+
+.nav-link:hover { opacity: 0.7; }
+
+
+.nav-link.active {
+    color: #ffffff !important; /* Forțează culoarea albă */
+    opacity: 1;               /* Se asigură că nu este semi-transparent */
+    text-shadow: 0 0 5px rgba(255,255,255,0.3); 
+}
+
+/* Stilul unitar pentru butonul de cont/profil */
+.custom-navbar .nav-link.fw-bold.text-light {
+    background-color: #3d5a80 !important; /* Albastru închis */
+    color: #ffffff !important;           /* Text alb pur */
+    border-radius: 50px;                /* Formă de pastilă */
+    padding: 8px 20px !important;       /* Spațiu interior */
+    margin-left: 15px;                  /* Distanță față de restul link-urilor */
+    display: inline-flex;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.custom-navbar .nav-link.fw-bold.text-light:hover {
+    background-color: #2b3f5a !important; /* Puțin mai închis la hover */
+}
+
+.user-pill {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50px;
+    padding: 8px 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 3. STILURI SPECIFICE PAGINA CURSE */
+.table-container {
+    background: var(--alb-pur);
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    border: none;
+    overflow: hidden;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: #6c757d;
+    border: none;
+    padding: 20px;
+}
+
+.table tbody td {
+    padding: 20px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f4f8;
+}
+
+/* Badge pentru preț */
+.price-badge {
+    background: #eef2f7;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    color: var(--accent-blue);
+}
+
+/* Buton Rezervare */
+.btn-rezerva {
+    background-color: var(--navy-text);
+    color: white !important;
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 10px 25px;
+    transition: var(--tranzitie);
+    border: none;
+}
+
+.btn-rezerva:hover {
+    background-color: var(--accent-blue);
+    transform: scale(1.05);
+}
+
+/*  4. MODAL & PASAGERI */
+.modal-content {
+    border-radius: 30px !important;
+    border: none;
+}
+
+.pasager-row {
+    border: 1px solid #eef2f7 !important;
+    border-left: 4px solid var(--accent-blue) !important;
+    transition: var(--tranzitie);
+}
+
+.pasager-row:hover {
+    background-color: #f8f9fa !important;
+}
+
+
+/* 5. FOOTER */
+footer {
+    margin-top: 100px;
+    padding: 40px 0;
+    color: #6c757d;
+}

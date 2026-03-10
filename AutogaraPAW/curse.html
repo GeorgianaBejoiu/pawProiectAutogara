@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoAutocar - Curse Disponibile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="curse.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🚌 GoAutocar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto align-items-center">
+                    <a class="nav-link" href="index.html">Acasă</a>
+                    <a class="nav-link active" href="curse.html">Curse</a>
+                    <a class="nav-link" href="bilete.html">Bilete</a>
+                    <a class="nav-link" href="destinatii.html">Destinații</a>
+                    <a class="nav-link" href="orar.html">Orar</a>
+                    <a class="nav-link" href="inchirieri.html">Închirieri</a>
+                    <a class="nav-link me-3" href="contact.html">Contact</a>
+                    <a class="nav-link fw-bold text-light" href="profil.html">👤 Ioana Pop</a>
+
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5 pt-4">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">Lista Curselor Disponibile</h1>
+            <p class="text-muted">Alege destinația și configurează biletele pentru fiecare pasager.</p>
+        </div>
+
+        <div class="card shadow-sm border-0 overflow-hidden" style="border-radius: 20px;">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4 py-3">Plecare</th>
+                                <th class="py-3">Destinație</th>
+                                <th class="py-3">Ora Plecării</th>
+                                <th class="py-3">Preț Baza</th>
+                                <th class="text-center py-3">Acțiune</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-4 fw-bold">Râmnicu Vâlcea</td>
+                                <td>Craiova</td>
+                                <td>09:00</td>
+                                <td>45 RON</td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-primary px-4" data-bs-toggle="modal" data-bs-target="#modalRezervare" onclick="setPretBaza(45)">Rezervă</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 fw-bold">Craiova</td>
+                                <td>București</td>
+                                <td>11:30</td>
+                                <td>75 RON</td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-primary px-4" data-bs-toggle="modal" data-bs-target="#modalRezervare" onclick="setPretBaza(75)">Rezervă</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 fw-bold">Sibiu</td>
+                                <td>Cluj-Napoca</td>
+                                <td>14:00</td>
+                                <td>65 RON</td>
+                                <td class="text-center">
+                                    <button class="btn btn-sm btn-primary px-4" data-bs-toggle="modal" data-bs-target="#modalRezervare" onclick="setPretBaza(65)">Rezervă</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 p-3 bg-white rounded shadow-sm border-start border-primary border-4">
+            <div class="d-flex align-items-center">
+                <span class="me-2">ℹ️</span>
+                <small>
+                    <strong>Info Reduceri:</strong> Copiii cu vârsta de până la <strong>12 ani împliniți</strong> beneficiază de 50% reducere din prețul de bază afișat.
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalRezervare" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 25px; border: none; box-shadow: 0 20px 60px rgba(0,0,0,0.2);">
+                <div class="modal-header border-0 bg-light p-4">
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0">Configurare Pasageri</h5>
+                        <small class="text-muted">Introduceți datele pentru fiecare bilet</small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    
+                    <div id="listaPasageri" class="mb-3">
+                        </div>
+
+                    <button type="button" class="btn btn-outline-primary btn-sm w-100 mb-4" onclick="adaugaPasager()" style="border-radius: 10px; border-style: dashed; font-weight: 600;">
+                        + Adaugă alt pasager
+                    </button>
+
+                    <div class="p-3 rounded-3 mb-4" style="background-color: #eef2f7;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold">Total de plată:</span>
+                            <span id="displayTotal" class="h4 mb-0 fw-bold text-primary">0 RON</span>
+                        </div>
+                    </div>
+
+                    <a href="bilete.html" class="btn btn-primary w-100 py-3 fw-bold" style="border-radius: 15px; background: #1f3a5f;">
+                        Confirmă și Rezervă
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center p-4 mt-5">
+        <p class="mb-0">© 2025 GoAutocar | Toate drepturile rezervate.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let pasagerCount = 1;
+        let pretBazaCurent = 0;
+
+        function setPretBaza(pret) {
+            pretBazaCurent = pret;
+            // Resetăm lista la un singur pasager cu opțiunea de vârstă inclusă
+            document.getElementById('listaPasageri').innerHTML = `
+                <div class="pasager-row mb-3 p-3 border rounded-3 bg-light position-relative animate__animated animate__fadeIn">
+                    <div class="row g-2">
+                        <div class="col-md-7">
+                            <label class="form-label small fw-bold">Nume Pasager 1</label>
+                            <input type="text" class="form-control form-control-sm" placeholder="Nume și Prenume">
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label small fw-bold">Tip Bilet</label>
+                            <select class="form-select form-select-sm" onchange="calculTotal()">
+                                <option value="1">Adult (100%)</option>
+                                <option value="0.5">Copil (0-12 ani - 50%)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            `;
+            pasagerCount = 1;
+            calculTotal();
+        }
+
+        function adaugaPasager() {
+            pasagerCount++;
+            const container = document.getElementById('listaPasageri');
+            const htmlPasager = `
+                <div class="pasager-row mb-3 p-3 border rounded-3 bg-light position-relative animate__animated animate__fadeInUp">
+                    <div class="row g-2">
+                        <div class="col-md-7">
+                            <label class="form-label small fw-bold">Nume Pasager ${pasagerCount}</label>
+                            <input type="text" class="form-control form-control-sm" placeholder="Nume și Prenume">
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label small fw-bold">Tip Bilet</label>
+                            <select class="form-select form-select-sm" onchange="calculTotal()">
+                                <option value="1">Adult (100%)</option>
+                                <option value="0.5">Copil (0-12 ani - 50%)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', htmlPasager);
+            calculTotal();
+        }
+
+        function calculTotal() {
+            const selectoare = document.querySelectorAll('.form-select');
+            let total = 0;
+            selectoare.forEach(select => {
+                total += pretBazaCurent * parseFloat(select.value);
+            });
+            document.getElementById('displayTotal').innerText = total + " RON";
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoAutocar - Tabela Live Orar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="orar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">🚌 GoAutocar</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="navbar-nav ms-auto align-items-center">
+                <a class="nav-link" href="index.html">Acasă</a>
+                <a class="nav-link" href="curse.html">Curse</a>
+                <a class="nav-link" href="bilete.html">Bilete</a>
+                <a class="nav-link" href="destinatii.html">Destinații</a>
+                <a class="nav-link active" href="orar.html">Orar</a>
+                <a class="nav-link" href="inchirieri.html">Închirieri</a>
+                <a class="nav-link me-3" href="contact.html">Contact</a>
+                <a class="nav-link fw-bold text-light" href="profil.html">👤 Ioana Pop</a>
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <div class="container my-5 pt-5">
+        <div class="text-center mb-5 mt-4">
+            <h1 class="fw-bold animate__animated animate__fadeInDown">Tablou de Bord Autogară</h1>
+            <p class="text-muted">Informații în timp real despre plecările și sosirile din nodurile noastre principale.</p>
+        </div>
+
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3" style="border-radius: 15px;">
+                    <label class="small fw-bold text-muted mb-2 text-uppercase">Selectează Orașul</label>
+                    <select class="form-select border-0 bg-light fw-bold" id="orasSelect" style="color: var(--navy);">
+                        <option value="craiova">Craiova (Toate stațiile)</option>
+                        <option value="valcea">Râmnicu Vâlcea</option>
+                        <option value="bucuresti">București</option>
+                        <option value="sibiu">Sibiu</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <ul class="nav nav-pills justify-content-center mb-4" id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active px-5 fw-bold" id="pills-plecari-tab" data-bs-toggle="pill" data-bs-target="#pills-plecari" type="button">Plecări</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link px-5 fw-bold" id="pills-sosiri-tab" data-bs-toggle="pill" data-bs-target="#pills-sosiri" type="button">Sosiri</button>
+            </li>
+        </ul>
+
+        <div class="tab-content animate__animated animate__fadeIn" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-plecari">
+                <div class="card table-container shadow-sm border-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-white">
+                                <tr class="text-muted small text-uppercase">
+                                    <th class="ps-4">Ora</th>
+                                    <th>Destinație</th>
+                                    <th>Locație/Stație</th>
+                                    <th class="text-center">Peron</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ps-4 fw-bold h5 mb-0">08:30</td>
+                                    <td><strong>București</strong></td>
+                                    <td><span class="text-muted small">Autogara Nord (Pelendava)</span></td>
+                                    <td class="text-center"><span class="badge bg-light text-dark border">1</span></td>
+                                    <td><span class="status-dot bg-ontime"></span><small>La timp</small></td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-4 fw-bold h5 mb-0">09:15</td>
+                                    <td><strong>Sibiu</strong></td>
+                                    <td><span class="text-muted small">Stație Gara CFR</span></td>
+                                    <td class="text-center"><span class="badge bg-light text-dark border">3</span></td>
+                                    <td><span class="status-dot bg-ontime"></span><small>La timp</small></td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-4 fw-bold h5 mb-0 text-danger">10:00</td>
+                                    <td><strong>Râmnicu Vâlcea</strong></td>
+                                    <td><span class="text-muted small">Benzinăria Mol (Decebal)</span></td>
+                                    <td class="text-center"><span class="badge bg-light text-dark border">2</span></td>
+                                    <td><span class="status-dot bg-warning"></span><small>+10 min întârziere</small></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pills-sosiri">
+                <div class="card table-container shadow-sm border-0 text-center p-5">
+                    <p class="text-muted mb-0 italic">Nu sunt sosiri programate în următoarea oră pentru orașul selectat.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-light border shadow-sm mt-5" style="border-radius: 15px;">
+            <div class="row align-items-center">
+                <div class="col-auto h1 mb-0 ms-2">📍</div>
+                <div class="col">
+                    <h6 class="fw-bold mb-1">Căutați o locație exactă?</h6>
+                    <p class="small text-muted mb-0">Folosiți secțiunea <a href="destinatii.html" class="fw-bold text-decoration-none">Destinații</a> pentru a vedea harta fiecărei autogări partenere.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center p-4 mt-5">
+        <p class="mb-0 text-muted">© 2026 GoAutocar | Monitorizare Trafic în Timp Real</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

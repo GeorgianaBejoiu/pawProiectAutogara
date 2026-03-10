@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoAutocar - Închirieri Autocare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="inchirieri.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">🚌 GoAutocar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto align-items-center">
+                    <a class="nav-link" href="index.html">Acasă</a>
+                    <a class="nav-link" href="curse.html">Curse</a>
+                    <a class="nav-link" href="bilete.html">Bilete</a>
+                    <a class="nav-link" href="destinatii.html">Destinații</a>
+                    <a class="nav-link" href="orar.html">Orar</a>
+                    <a class="nav-link active" href="inchirieri.html">Închirieri</a>
+                    <a class="nav-link me-3" href="contact.html">Contact</a>
+                    <a class="nav-link fw-bold text-light" href="profil.html">👤 Ioana Pop</a>
+
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="text-center mb-5">
+                    <h1 class="fw-bold">Închirieri Autocare & Microbuze</h1>
+                    <p class="text-muted lead">Ai un eveniment, o excursie școlară sau un teambuilding? Noi avem soluția
+                        de transport perfectă.</p>
+                </div>
+
+                <div class="row g-5">
+                    <div class="col-md-7">
+                        <div class="card shadow border-0 p-4">
+                            <h4 class="mb-4 fw-bold text-primary">Solicită o Ofertă</h4>
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Nume Complet / Firmă</label>
+                                        <input type="text" class="form-control" placeholder="Ex: Popescu Ion PFA"
+                                            required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Număr Telefon</label>
+                                        <input type="tel" class="form-control" placeholder="07xx xxx xxx" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Tip Vehicul Dorit</label>
+                                        <select class="form-select">
+                                            <option selected>Alegeți opțiunea...</option>
+                                            <option>Microbuz (15-20 locuri)</option>
+                                            <option>Autocar Standard (50 locuri)</option>
+                                            <option>Autocar Premium (55 locuri)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Data Plecării</label>
+                                        <input type="date" class="form-control">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label">Nr. Pasageri</label>
+                                        <input type="number" class="form-control" placeholder="Ex: 30">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Traseu și Detalii Suplimentare</label>
+                                        <textarea class="form-control" rows="4"
+                                            placeholder="Ex: Craiova -> Sibiu -> Craiova, plecare ora 08:00..."></textarea>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold"
+                                            style="background: #3d5a80; border: none;">Trimite Solicitarea</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="h-100 d-flex flex-column justify-content-center">
+                            <h5 class="fw-bold mb-4">De ce să ne alegi pe noi?</h5>
+                            <div class="d-flex mb-3">
+                                <div class="me-3 h4">🛡️</div>
+                                <div>
+                                    <h6>Siguranță Garantată</h6>
+                                    <p class="small text-muted">Șoferi profesioniști cu peste 10 ani experiență în
+                                        transport pasageri.</p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <div class="me-3 h4">💰</div>
+                                <div>
+                                    <h6>Prețuri Competitive</h6>
+                                    <p class="small text-muted">Tarife transparente calculate pe kilometru sau pe zi de
+                                        staționare.</p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <div class="me-3 h4">⚡</div>
+                                <div>
+                                    <h6>Răspuns Rapid</h6>
+                                    <p class="small text-muted">Primești oferta de preț în maximum 24 de ore de la
+                                        solicitare.</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 p-3 rounded"
+                                style="background-color: var(--albastru-header); color: var(--albastru-text);">
+                                <p class="mb-0 small text-center"><strong>Sună acum pentru urgențe:</strong><br>📞 0251
+                                    123 456</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center p-4 mt-5">
+        <p class="mb-0">© 2025 GoAutocar | Soluții profesionale de transport</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
